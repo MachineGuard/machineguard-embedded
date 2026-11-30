@@ -122,18 +122,28 @@ mismo nodo, firmware, red del banco y base de Edge que el 26/11.
 
 "Confirmada" significa que Core devolvió a Edge un acuse válido. Pedro Lecca lo
 verificó en la base de datos de Core a las 21:43: 41 lecturas del 26/11 con su
-hora original y 117 de esta prueba por variable, sin duplicados.
+hora original y 117 de esta prueba por variable, sin duplicados. Las lecturas
+posteriores a esa revisión constan solo por el acuse que Core devolvió a Edge.
 
 | Prueba | Resultado |
 |---|---|
 | Lecturas del 26/11 | 41 de 41 confirmadas |
-| Lecturas de esta prueba | 110 de 110 confirmadas al corte de las 21:42:00 |
+| Lecturas de esta prueba | 187 de 187 con acuse de Core al detener Edge, cerca de las 21:55 |
+| Total | 228 de 228 lecturas recibidas por Edge, con acuse de Core |
 | Cola de Edge | 0 pendientes, 0 perdidas en Edge y 0 en cuarentena |
 | Estabilidad | 6 muestras, una por minuto (21:35:26 a 21:40:26): conexión y credencial `CONFIRMED`, 0 pendientes y nodo `ONLINE` |
 | Contadores del nodo (21:40:42) | `CORE_CONFIRMED=31`, `LOCAL_PENDING=70`, `RAM_OVERFLOW=131` |
 
 `LOCAL_PENDING` cuenta los acuses que el nodo recibió como `PENDING`. No baja
 cuando Edge entrega después esas lecturas a Core, así que no es la cola actual.
+
+![Nodo físico durante la entrega a Core, con los LEDs verde y amarillo encendidos](evidencia/banco-core-2026-11-29.jpg)
+
+La foto es de las 21:43. El **verde** indica que el sensor funciona, que hay enlace
+con Edge y que el nodo no está reintentando envíos; no indica la entrega a Core. El
+**amarillo** avisa de las lecturas perdidas: parpadea mientras `RAM_OVERFLOW` sea
+mayor que 0, y ese contador solo vuelve a 0 al reiniciar la placa. A las 21:47:48
+Edge tenía 0 pendientes, y el nodo, `CORE_CONFIRMED=74` y `RAM_OVERFLOW=131`.
 
 La evidencia está en [evidencia/core-banco-2026-11-29.txt](evidencia/core-banco-2026-11-29.txt).
 No incluye credenciales, `sampleId` ni la MAC de la placa.
@@ -167,6 +177,5 @@ final la placa.
 
 - Comparar el DHT22 con un termómetro de referencia (3 pares de valores). No se
   hizo el 29/11 porque no había un termómetro disponible.
-- Foto del montaje durante la entrega a Core.
 - Hora NTP en el nodo, para que las lecturas en cola conserven su hora de medición.
 - TLS entre el nodo y Edge, y persistencia de NVS entre reinicios sobre hardware.
