@@ -4,6 +4,7 @@ Pruebas del firmware sobre hardware real. El nodo se armó en protoboard.
 
 - **24/11/2026:** prueba **sin red**, sin `secrets.h`. Sensor, pulsador y LEDs.
 - **26/11/2026:** enlace por Wi-Fi con Edge, sin Core. Ver [Enlace con Edge](#enlace-con-edge).
+- **29/11/2026:** entrega de Edge a Core en Render. Ver [Entrega a Core](#entrega-a-core).
 
 ## Componentes
 
@@ -103,6 +104,56 @@ La laptop estaba conectada al Wi-Fi de la casa por 5 GHz, y Windows emitía la
 zona con cobertura en esa misma banda. La ESP32 solo usa 2,4 GHz. Se resolvió
 cambiando la banda preferida del adaptador Wi-Fi a 2,4 GHz y reiniciando la zona.
 
+## Entrega a Core
+
+Prueba del 29/11/2026 (hora de Lima) con Core desplegado en Render. En la base de
+Edge las horas están en UTC, así que esta prueba figura como 30/11. Se usaron el
+mismo nodo, firmware, red del banco y base de Edge que el 26/11.
+
+### Configuración
+
+- Edge recibió `MACHINEGUARD_API_URL`, `EDGE_DEVICE_CREDENTIAL` y
+  `EDGE_DEVICE_CREDENTIAL_EXPIRES_AT` como variables de entorno. Edge no carga
+  `.env` por sí solo: las definió un script local, fuera del repositorio.
+- Se conservaron `EDGE_GATEWAY_ID` y `EDGE_DATABASE_PATH` para mantener la cola
+  pendiente del 26/11. La base se copió antes de empezar.
+
+### Resultados
+
+"Confirmada" significa que Core devolvió a Edge un acuse válido. Falta la
+verificación directa en Core, a cargo de Pedro Lecca.
+
+| Prueba | Resultado |
+|---|---|
+| Lecturas del 26/11 | 41 de 41 confirmadas |
+| Lecturas de esta prueba | 110 de 110 confirmadas al corte de las 21:42:00 |
+| Cola de Edge | 0 pendientes, 0 perdidas en Edge y 0 en cuarentena |
+| Estabilidad | 6 muestras, una por minuto (21:35:26 a 21:40:26): conexión y credencial `CONFIRMED`, 0 pendientes y nodo `ONLINE` |
+| Contadores del nodo (21:40:42) | `CORE_CONFIRMED=31`, `LOCAL_PENDING=70`, `RAM_OVERFLOW=131` |
+
+`LOCAL_PENDING` cuenta los acuses que el nodo recibió como `PENDING`. No baja
+cuando Edge entrega después esas lecturas a Core, así que no es la cola actual.
+
+La evidencia está en [evidencia/core-banco-2026-11-29.txt](evidencia/core-banco-2026-11-29.txt).
+No incluye credenciales, `sampleId` ni la MAC de la placa.
+
+### Problemas encontrados
+
+- **Lecturas descartadas en el nodo:** la placa estuvo encendida con Edge apagado.
+  Su cola en RAM se llenó y descartó 131 lecturas (`RAM_OVERFLOW=131`), que no se
+  pueden recuperar. Las 0 pérdidas de la tabla son solo las de Edge.
+- **Horas incorrectas:** al arrancar Edge, el nodo entregó 60 lecturas en 3 s, de
+  las 21:33:37 a las 21:33:39 (id 42 a 101). Como no hay NTP, Edge les asignó la
+  hora de llegada. Sus valores son los medidos, pero su hora no es la de la
+  medición, y así llegaron a Core.
+- **Primeros envíos sin confirmar:** entre las 21:33:39 y las 21:34:23 Edge
+  registró `NETWORK_OR_INVALID_RESPONSE`. Reintentó solo y Core confirmó desde las
+  21:34:26. Una causa posible es que Core superara los 5 s de espera de Edge, pero
+  el registro no permite confirmarlo.
+
+Para evitar los dos primeros, enciende primero la red del banco, luego Edge y al
+final la placa.
+
 ## Observaciones
 
 - En una prueba se contaron unas 23 pulsaciones cortas en 6 s. Falta confirmar si
@@ -113,5 +164,9 @@ cambiando la banda preferida del adaptador Wi-Fi a 2,4 GHz y reiniciando la zona
 
 ## Pendiente
 
-- Entrega de Edge a Core con la credencial del gateway (`CORE_CONFIRMED`).
-- TLS, NTP y persistencia de NVS entre reinicios sobre hardware.
+- Verificar directamente en Core las lecturas confirmadas por Edge.
+- Comparar el DHT22 con un termómetro de referencia (3 pares de valores). No se
+  hizo el 29/11 porque no había un termómetro disponible.
+- Foto del montaje durante la entrega a Core.
+- Hora NTP en el nodo, para que las lecturas en cola conserven su hora de medición.
+- TLS entre el nodo y Edge, y persistencia de NVS entre reinicios sobre hardware.
