@@ -134,6 +134,14 @@ verificación directa en Core, a cargo de Pedro Lecca.
 `LOCAL_PENDING` cuenta los acuses que el nodo recibió como `PENDING`. No baja
 cuando Edge entrega después esas lecturas a Core, así que no es la cola actual.
 
+![Nodo físico durante la entrega a Core, con los LEDs verde y amarillo encendidos](evidencia/banco-core-2026-11-29.jpg)
+
+La foto es de las 21:43. El **verde** indica que el sensor funciona, que hay enlace
+con Edge y que el nodo no está reintentando envíos; no indica la entrega a Core. El
+**amarillo** avisa de las lecturas perdidas: parpadea mientras `RAM_OVERFLOW` sea
+mayor que 0, y ese contador solo vuelve a 0 al reiniciar la placa. A las 21:47:48
+Edge tenía 0 pendientes, y el nodo, `CORE_CONFIRMED=74` y `RAM_OVERFLOW=131`.
+
 La evidencia está en [evidencia/core-banco-2026-11-29.txt](evidencia/core-banco-2026-11-29.txt).
 No incluye credenciales, `sampleId` ni la MAC de la placa.
 
@@ -167,6 +175,5 @@ final la placa.
 - Verificar directamente en Core las lecturas confirmadas por Edge.
 - Comparar el DHT22 con un termómetro de referencia (3 pares de valores). No se
   hizo el 29/11 porque no había un termómetro disponible.
-- Foto del montaje durante la entrega a Core.
 - Hora NTP en el nodo, para que las lecturas en cola conserven su hora de medición.
 - TLS entre el nodo y Edge, y persistencia de NVS entre reinicios sobre hardware.
