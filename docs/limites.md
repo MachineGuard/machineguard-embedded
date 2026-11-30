@@ -6,7 +6,7 @@ Esto es lo que **no** está comprobado todavía. No lo tomes como funcionando.
 
 - Sobre hardware físico se probaron el DHT22, el pulsador, los cuatro LEDs y el
   enlace Wi-Fi con Edge por HTTP en un banco dedicado. Edge entregó las lecturas a
-  Core en Render y recibió su acuse; falta verificarlas directamente en Core. Ver
+  Core en Render, donde se verificaron en su base de datos. Ver
   [banco físico](banco-fisico.md).
 - El DHT22 no se comparó con un termómetro de referencia.
 - Sin NTP, las lecturas que esperan en la cola del nodo reciben la hora en que
