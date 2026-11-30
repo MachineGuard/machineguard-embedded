@@ -6,7 +6,7 @@ muestra a Edge usando solo la credencial de su nodo. Edge guarda las lecturas y
 las envía a Core.
 
 El nodo ya se probó sobre hardware físico: sensor, pulsador, LEDs y envío de
-lecturas a Edge por Wi-Fi, todavía sin Core. Ver [banco físico](docs/banco-fisico.md). Lo que falta probar se describe en
+lecturas a Edge por Wi-Fi. Edge las entregó a Core en Render y recibió su acuse. Ver [banco físico](docs/banco-fisico.md). Lo que falta probar se describe en
 [límites actuales](docs/limites.md).
 
 ## Compilar y probar
