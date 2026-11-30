@@ -120,8 +120,9 @@ mismo nodo, firmware, red del banco y base de Edge que el 26/11.
 
 ### Resultados
 
-"Confirmada" significa que Core devolvió a Edge un acuse válido. Falta la
-verificación directa en Core, a cargo de Pedro Lecca.
+"Confirmada" significa que Core devolvió a Edge un acuse válido. Pedro Lecca lo
+verificó en la base de datos de Core a las 21:43: 41 lecturas del 26/11 con su
+hora original y 117 de esta prueba por variable, sin duplicados.
 
 | Prueba | Resultado |
 |---|---|
@@ -172,7 +173,6 @@ final la placa.
 
 ## Pendiente
 
-- Verificar directamente en Core las lecturas confirmadas por Edge.
 - Comparar el DHT22 con un termómetro de referencia (3 pares de valores). No se
   hizo el 29/11 porque no había un termómetro disponible.
 - Hora NTP en el nodo, para que las lecturas en cola conserven su hora de medición.
