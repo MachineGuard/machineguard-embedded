@@ -122,12 +122,14 @@ mismo nodo, firmware, red del banco y base de Edge que el 26/11.
 
 "Confirmada" significa que Core devolvió a Edge un acuse válido. Pedro Lecca lo
 verificó en la base de datos de Core a las 21:43: 41 lecturas del 26/11 con su
-hora original y 117 de esta prueba por variable, sin duplicados.
+hora original y 117 de esta prueba por variable, sin duplicados. Las lecturas
+posteriores a esa revisión constan solo por el acuse que Core devolvió a Edge.
 
 | Prueba | Resultado |
 |---|---|
 | Lecturas del 26/11 | 41 de 41 confirmadas |
-| Lecturas de esta prueba | 110 de 110 confirmadas al corte de las 21:42:00 |
+| Lecturas de esta prueba | 187 de 187 con acuse de Core al detener Edge, cerca de las 21:55 |
+| Total | 228 de 228 lecturas recibidas por Edge, con acuse de Core |
 | Cola de Edge | 0 pendientes, 0 perdidas en Edge y 0 en cuarentena |
 | Estabilidad | 6 muestras, una por minuto (21:35:26 a 21:40:26): conexión y credencial `CONFIRMED`, 0 pendientes y nodo `ONLINE` |
 | Contadores del nodo (21:40:42) | `CORE_CONFIRMED=31`, `LOCAL_PENDING=70`, `RAM_OVERFLOW=131` |
